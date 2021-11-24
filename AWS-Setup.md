@@ -42,6 +42,13 @@ docker run --rm --privileged --network=host \
     /bin/bash -c 'dpdk-devbind.py --force -b igb_uio #PCI_ADDR#'
 ```
 replacing `#PCI_ADDR#` with the PCI address we just found
+- We enable HugePages using
+```
+sudo su
+echo "vm.nr_hugepages = 2048" >> /etc/sysctl.conf
+sysctl -e -p
+exit
+```
 - Go into the docker container using
 ```
 docker run -it --rm     --privileged     --network=host     --name sandbox     --cap-add=SYS_PTRACE     --security-opt seccomp=unconfined     -v /lib/modules:/lib/modules     -v /dev/hugepages:/dev/hugepages     -v /home/ec2-user/gdp:/gdp     -v/usr/local/cargo/registry:/usr/local/cargo/registry     getcapsule/sandbox:19.11.6-1.50 /bin/bash
