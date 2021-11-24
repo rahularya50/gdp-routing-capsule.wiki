@@ -7,6 +7,10 @@
 - Create a second Network Interface in the same subnet with an IPv6 address
 - Add this Network Interface to the EC2 instance (as eth1)
 - Ensure that our (one) Elastic IP is associated with the EC2 instance you wish to ssh into. If you want to access another instance, either move the IP to that instance, or start both instances, ssh into the one with the public IP, and then ssh into the other using its private IP (TODO: get IPv6 working?)
+- Start the machine, and run
+```
+ssh ec2-user@gdp.rahularya.org
+```
 - Install things using
 ```
 sudo -i yum install -y git gcc openssl-devel kernel-devel-$(uname -r) bc numactl-devel make net-tools vim pciutils iproute wget python2 git
