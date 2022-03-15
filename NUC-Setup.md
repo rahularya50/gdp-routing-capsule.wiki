@@ -20,6 +20,6 @@ to start the RIB. The RIB node must be started before any of the switches. Verif
 
 To send packets, run
 ```bash
-cargo run -- --env nuc --ip $(ip addr show dev eno1 | awk '/^ +inet / {split($2,a,"/"); print a[1]}') --mode client --name 1 --switch-ip <SWITCH-IP>
+cargo run -- --env nuc --ip $(ip addr show dev eno1 | awk '/^ +inet / {split($2,a,"/"); print a[1]}') --mode client --name 1 --switch<SWITCH-IP>
 ```
 The client will register with the specified switch and try to send packets to the node with (hardcoded) destination index `3`.
