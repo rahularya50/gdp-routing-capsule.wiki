@@ -14,7 +14,7 @@ cargo run -- --env nuc --ip $(ip addr show dev eno1 | awk '/^ +inet / {split($2,
 ```
 to start a switch. On `gdpmobile1`, run
 ```bash
-cargo run -- --env nuc --ip $(ip addr show dev eno1 | awk '/^ +inet / {split($2,a,"/"); print a[1]}') --mode rib --name 4
+cargo run -- --env nuc --ip $(ip addr show dev eno1 | awk '/^ +inet / {split($2,a,"/"); print a[1]}') --mode router --name 4
 ```
 to start the RIB. The RIB node must be started before any of the switches. Verify that the RIB detects each of the switches as they are started.
 
