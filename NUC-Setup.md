@@ -3,10 +3,7 @@ To install on the lab NUCs, run:
 curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/rahularya50/gdp-routing-capsule/master/nucinstall.sh | sudo bash
 ```
 
-Then type `startgdp`, then `rungdp` (in Bash). Inside the container, run
-```bash
-cd gdp && rustup default nightly && cargo build
-```
+Then type `startgdp`, then `rungdp` (in Bash). Inside the container, `cd gdp`.
 
 Finally, run
 ```bash
